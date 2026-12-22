@@ -1,9 +1,14 @@
+from pathlib import Path
 import joblib
 import pandas as pd
 
+# model_service.py -> services/ -> webapp/ -> FUTURE_DS_01/
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODELS_DIR = BASE_DIR / "models"
+
 # Load artifacts
-high_value_artifact = joblib.load("../models/high_value_model.pkl")
-delay_artifact = joblib.load("../models/delay_model.pkl")
+high_value_artifact = joblib.load(MODELS_DIR / "high_value_model.pkl")
+delay_artifact = joblib.load(MODELS_DIR / "delay_model.pkl")
 
 # Extract
 high_value_model = high_value_artifact["model"]
@@ -12,10 +17,8 @@ high_value_threshold = high_value_artifact["threshold"]
 delay_model = delay_artifact["model"]
 delay_threshold = delay_artifact["threshold"]
 
-high_value_columns = joblib.load("../models/high_value_columns.pkl")
-delay_columns = joblib.load("../models/delay_columns.pkl")
-
-import pandas as pd
+high_value_columns = joblib.load(MODELS_DIR / "high_value_columns.pkl")
+delay_columns = joblib.load(MODELS_DIR / "delay_columns.pkl")
 
 def preprocess_input(input_dict, model_type):
 
