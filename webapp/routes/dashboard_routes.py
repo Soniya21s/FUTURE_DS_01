@@ -1,12 +1,19 @@
+from pathlib import Path
 from flask import Blueprint, render_template, request
 import pandas as pd
+
+dashboard_bp = Blueprint("dashboard", __name__)
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+DATA_PATH = BASE_DIR / "data" / "processed" / "dashboard_dataset.csv"
+
 
 dashboard_bp = Blueprint("dashboard", __name__)
 
 @dashboard_bp.route("/dashboard", methods=["GET", "POST"])
 def dashboard():
 
-    df = pd.read_csv("../data/processed/dashboard_dataset.csv")
+    df = pd.read_csv(DATA_PATH)
 
    
     # GET FILTER VALUES
