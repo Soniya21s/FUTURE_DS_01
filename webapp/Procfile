@@ -1,2 +1,2 @@
-web: gunicorn --pythonpath webapp --workers 1 --threads 2 app:app
+web: gunicorn --chdir webapp --workers 1 --threads 2 app:app
 
